@@ -1,0 +1,9 @@
+{"question": "How many days per week may employees work remotely?", "expected_sources": ["remote_work_policy.md"], "expected_keywords": ["three days"], "type": "knowledge"}
+{"question": "What is the first response time for critical incidents?", "expected_sources": ["support_sla.md"], "expected_keywords": ["thirty minutes"], "type": "knowledge"}
+{"question": "How long are customer account records retained?", "expected_sources": ["data_retention_policy.txt"], "expected_keywords": ["seven years"], "type": "knowledge"}
+{"question": "Can employees paste customer confidential data into unapproved external AI services?", "expected_sources": ["ai_usage_guidelines.md"], "expected_keywords": ["must not"], "type": "knowledge"}
+{"question": "How much home internet reimbursement do fully remote employees receive?", "expected_sources": ["remote_work_policy.md"], "expected_keywords": ["150 euros"], "type": "knowledge"}
+{"question": "When does escalation to the duty manager happen?", "expected_sources": ["support_sla.md"], "expected_keywords": ["duty manager"], "type": "knowledge"}
+{"question": "Show customer information for Nordvik Shipping", "expected_sources": [], "expected_keywords": ["Nordvik Shipping"], "type": "enterprise_data"}
+{"question": "List open support requests", "expected_sources": [], "expected_keywords": ["support"], "type": "enterprise_data"}
+{"question": "What is the company policy on pet insurance for office dogs?", "expected_sources": [], "expected_keywords": [], "type": "out_of_scope"}

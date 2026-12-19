@@ -1,0 +1,24 @@
+[project]
+name = "enterprise-multi-mcp-agent-router"
+version = "1.0.0"
+description = "Enterprise multi-agent AI assistant with RAG, MCP tools, evaluation and observability"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"app/main.py" = ["B008"]
+"tests/conftest.py" = ["E402"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+warn_unused_ignores = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

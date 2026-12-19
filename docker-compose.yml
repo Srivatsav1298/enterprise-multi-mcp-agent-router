@@ -1,0 +1,42 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      # Local demo keys only. Replace before any shared deployment.
+      MODEL_PROVIDER: ${MODEL_PROVIDER:-local}
+      AWS_REGION: ${AWS_REGION:-eu-west-1}
+      BEDROCK_MODEL_ID: ${BEDROCK_MODEL_ID:-anthropic.claude-3-5-sonnet-20241022-v2:0}
+      VIEWER_API_KEY: ${VIEWER_API_KEY:-demo-viewer-key-change-me}
+      OPERATOR_API_KEY: ${OPERATOR_API_KEY:-demo-operator-key-change-me}
+      ADMIN_API_KEY: ${ADMIN_API_KEY:-demo-admin-key-change-me}
+    volumes:
+      - backend_data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000}
+    ports:
+      - "5173:5173"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:5173/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  backend_data:

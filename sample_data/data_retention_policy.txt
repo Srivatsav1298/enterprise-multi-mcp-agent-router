@@ -1,0 +1,7 @@
+Data Retention Policy
+
+Customer account records are retained for seven years after contract termination to meet financial audit requirements. Support tickets are retained for three years. Application logs are retained for ninety days in hot storage and one year in archive storage.
+
+Personal data must be deleted or anonymised when the retention period expires, unless a legal hold applies. Deletion jobs run monthly and produce a deletion report reviewed by the data protection officer.
+
+Backups are encrypted at rest. Backup retention is thirty five days for daily backups and twelve months for monthly backups.
